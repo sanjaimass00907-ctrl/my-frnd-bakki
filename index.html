@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  width:90%;
+  max-width:360px;
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+  color:#ff4e50;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:14px;
+  color:#444;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:#ff4e50;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff6a6a;
+}
+
+#wishBox, #photoBox{
+  display:none;
+  margin-top:20px;
+}
+
+#wishText{
+  font-size:15px;
+  line-height:1.6;
+}
+img{
+  width:100%;
+  border-radius:15px;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- SCREEN 1 -->
+  <div id="screen1">
+    <h1>🎂 Happy Birthday 🎂</h1>
+    <p><b>Priya 💖</b></p> <!-- NAME HERE -->
+    <button onclick="startWish()">Tap Me 🎁</button>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div id="wishBox">
+    <p id="wishText"></p>
+    <button onclick="showPhoto()">One More Surprise 📸</button>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div id="photoBox">
+    <h1>💖 For You 💖</h1>
+    <img src="photo.jpg" alt="Birthday Photo">
+  </div>
+
+</div>
+
+<audio id="song">
+  <source src="song.mp3">
+</audio>
+
+<script>
+const message =
+"En life-la nee irukradhu\n" +
+"oru periya gift 🎁\n\n" +
+"Un smile 😄\n" +
+"Un care 🤍\n" +
+"Un friendship 💫\n" +
+"ellamey romba special.\n\n" +
+"Innum neraya birthdays\n" +
+"naama serndhu celebrate pannanum 🎉\n\n" +
+"Always happy-aa iru 💖";
+
+let i = 0;
+
+function startWish(){
+  document.getElementById("screen1").style.display="none";
+  document.getElementById("wishBox").style.display="block";
+  typeText();
+}
+
+function typeText(){
+  if(i < message.length){
+    document.getElementById("wishText").innerHTML +=
+      message.charAt(i) === "\n" ? "<br>" : message.charAt(i);
+    i++;
+    setTimeout(typeText,40);
+  }
+}
+
+function showPhoto(){
+  document.getElementById("photoBox").style.display="block";
+  document.getElementById("song").play();
+}
+</script>
+
+</body>
+</html>
